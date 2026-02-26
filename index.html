@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYC Financial Landing Services — Your U.S. Business Starts Here</title>
+<meta name="description" content="We help foreign founders from Taiwan, Hong Kong, Southeast Asia, Europe, the Middle East, and Latin America launch a real New York business — LLC formation, tax compliance, banking, and advisory — in as little as 2 weeks.">
+<style>
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+    --navy: #0B1D3A;
+    --gold: #C5A55A;
+    --gold-light: #E8D9A8;
+    --slate: #3A4A5C;
+    --light: #F7F5F0;
+    --white: #FFFFFF;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,.08);
+}
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; color: var(--slate); line-height: 1.65; background: var(--white); }
+
+/* ── Typography ── */
+h1, h2, h3, h4 { color: var(--navy); line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 700; margin-bottom: .5em; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin-bottom: 1em; }
+a { color: var(--gold); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Layout ── */
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+section { padding: 80px 0; }
+
+/* ── Nav ── */
+nav { position: sticky; top: 0; z-index: 100; background: var(--navy); padding: 16px 0; }
+nav .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.logo { color: var(--gold); font-size: 1.15rem; font-weight: 800; letter-spacing: .03em; }
+nav ul { list-style: none; display: flex; gap: 24px; flex-wrap: wrap; }
+nav a { color: var(--gold-light); font-size: .9rem; font-weight: 500; }
+nav a:hover { color: var(--white); text-decoration: none; }
+
+/* ── Hero ── */
+.hero { background: linear-gradient(135deg, var(--navy) 0%, #162D50 100%); color: var(--white); text-align: center; padding: 100px 0 90px; }
+.hero h1 { color: var(--white); margin-bottom: .35em; }
+.hero h1 span { color: var(--gold); }
+.hero .subtitle { font-size: clamp(1rem, 2.2vw, 1.3rem); color: var(--gold-light); max-width: 720px; margin: 0 auto 1.5em; }
+.hero .markets { font-size: .95rem; color: rgba(255,255,255,.65); margin-bottom: 2em; }
+.btn { display: inline-block; padding: 14px 36px; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; border: none; transition: .2s; }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover { background: var(--gold-light); text-decoration: none; }
+.btn-outline { border: 2px solid var(--gold); color: var(--gold); background: transparent; margin-left: 12px; }
+.btn-outline:hover { background: var(--gold); color: var(--navy); text-decoration: none; }
+
+/* ── Trust Bar ── */
+.trust-bar { background: var(--light); padding: 28px 0; text-align: center; }
+.trust-bar .container { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+.trust-item { font-size: .85rem; color: var(--slate); }
+.trust-item strong { display: block; font-size: 1.6rem; color: var(--navy); }
+
+/* ── Problem ── */
+.problem { background: var(--white); }
+.problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; margin-top: 32px; }
+.pain-card { background: var(--light); border-radius: var(--radius); padding: 28px; border-left: 4px solid var(--gold); }
+.pain-card h4 { margin-bottom: .4em; font-size: 1rem; }
+
+/* ── Services Overview ── */
+.services { background: var(--light); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 32px; }
+.service-card { background: var(--white); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); }
+.service-card .icon { font-size: 2rem; margin-bottom: 12px; }
+.service-card h3 { margin-bottom: .4em; }
+.service-card ul { list-style: none; margin-top: 12px; }
+.service-card li { padding: 4px 0 4px 22px; position: relative; font-size: .93rem; }
+.service-card li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+
+/* ── Pricing ── */
+.pricing { background: var(--white); }
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 40px; }
+.tier { border-radius: var(--radius); padding: 40px 32px; box-shadow: var(--shadow); position: relative; background: var(--white); border: 1px solid #E5E5E5; display: flex; flex-direction: column; }
+.tier.featured { border: 2px solid var(--gold); transform: scale(1.03); }
+.tier.featured::after { content: 'MOST POPULAR'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--navy); font-size: .7rem; font-weight: 800; padding: 4px 16px; border-radius: 20px; letter-spacing: .06em; }
+.tier-name { font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+.tier h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.tier .price { font-size: 2rem; font-weight: 800; color: var(--navy); margin: 12px 0 4px; }
+.tier .price-note { font-size: .82rem; color: #888; margin-bottom: 20px; }
+.tier ul { list-style: none; flex: 1; }
+.tier li { padding: 7px 0 7px 24px; position: relative; font-size: .9rem; border-bottom: 1px solid #F0EDE8; }
+.tier li:last-child { border: none; }
+.tier li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+.tier .btn { margin-top: 24px; width: 100%; text-align: center; }
+
+/* ── How It Works ── */
+.how { background: var(--light); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-top: 36px; counter-reset: step; }
+.step { text-align: center; }
+.step::before { counter-increment: step; content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--navy); color: var(--gold); font-size: 1.3rem; font-weight: 800; margin-bottom: 16px; }
+.step h4 { margin-bottom: .3em; }
+
+/* ── Testimonials ── */
+.testimonials { background: var(--white); }
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 32px; }
+.quote-card { background: var(--light); border-radius: var(--radius); padding: 32px; font-style: italic; position: relative; }
+.quote-card .attribution { display: block; margin-top: 16px; font-style: normal; font-weight: 700; font-size: .9rem; color: var(--navy); }
+.quote-card .attribution span { font-weight: 400; color: #888; }
+
+/* ── FAQ ── */
+.faq { background: var(--light); }
+.faq-list { max-width: 760px; margin: 32px auto 0; }
+.faq-item { border-bottom: 1px solid #DDD; }
+.faq-item summary { cursor: pointer; padding: 18px 0; font-weight: 600; color: var(--navy); font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.faq-item summary::after { content: '+'; font-size: 1.4rem; color: var(--gold); transition: .2s; }
+.faq-item[open] summary::after { content: '−'; }
+.faq-item p { padding: 0 0 18px; font-size: .95rem; }
+
+/* ── CTA ── */
+.cta { background: var(--navy); color: var(--white); text-align: center; padding: 80px 0; }
+.cta h2 { color: var(--white); margin-bottom: .3em; }
+.cta p { color: var(--gold-light); font-size: 1.1rem; margin-bottom: 1.5em; }
+
+/* ── Footer ── */
+footer { background: #0A1628; color: rgba(255,255,255,.5); padding: 36px 0; text-align: center; font-size: .8rem; }
+footer a { color: var(--gold-light); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    section { padding: 56px 0; }
+    .tier.featured { transform: none; }
+    .hero { padding: 64px 0 56px; }
+    .btn-outline { margin-left: 0; margin-top: 8px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">NYC FINANCIAL LANDING</div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Packages</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#cta">Book a Free Call</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <h1>Launch Your <span>New York Business</span> — From Anywhere in the World</h1>
+    <p class="subtitle">We handle LLC formation, tax IDs, banking, compliance, and advisory so foreign founders can operate in the U.S. with confidence — no U.S. passport required.</p>
+    <p class="markets">Serving founders from Taiwan · Hong Kong · Southeast Asia · Japan · Korea · Europe · Middle East · Latin America</p>
+    <a href="#pricing" class="btn btn-gold">See Packages & Pricing</a>
+    <a href="#cta" class="btn btn-outline">Book a Free 30-Min Call</a>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-item"><strong>2–4 wks</strong>Starter setup</div>
+    <div class="trust-item"><strong>100 %</strong>Done-for-you</div>
+    <div class="trust-item"><strong>NYC</strong>Based team</div>
+    <div class="trust-item"><strong>EN / 繁中</strong>Bilingual support</div>
+  </div>
+</div>
+
+<section class="problem">
+  <div class="container">
+    <h2>Entering the U.S. Market Is Hard — We Make It Simple</h2>
+    <p>Foreign founders face a maze of legal filings, bank rejections, tax penalties, and compliance deadlines. One misstep can cost thousands or delay your launch by months.</p>
+    <div class="problem-grid">
+      <div class="pain-card">
+        <h4>Entity Formation Confusion</h4>
+        <p>LLC vs. C-Corp? New York vs. Delaware? The wrong choice costs you in taxes and limits fundraising.</p>
+      </div>
+      <div class="pain-card">
+        <h4>Banking Rejections</h4>
+        <p>Most U.S. banks reject foreign applicants for incomplete KYC paperwork. You need someone local who knows the process.</p>
+      </div>
+      <div class="pain-card">
+        <h4>$25,000 IRS Penalties</h4>
+        <p>A single missed Form 5472 filing triggers a $25,000 penalty — per form, per year. Many foreign LLC owners don't even know it exists.</p>
+      </div>
+      <div class="pain-card">
+        <h4>No Local Address or Presence</h4>
+        <p>Stripe, PayPal, Amazon Seller, and Google Ads all require a verifiable U.S. street address. A PO Box won't work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <h2>Everything You Need to Land in New York</h2>
+    <p>Six service categories that mirror your journey — from forming your entity to scaling with a fractional CFO.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">🏢</div>
+        <h3>Company Formation</h3>
+        <p>LLC, C-Corp, branch office, or nonprofit — filed correctly the first time.</p>
+        <ul>
+          <li>NY or Delaware LLC / C-Corp</li>
+          <li>Operating Agreement or Bylaws</li>
+          <li>NY Publication (handled end-to-end)</li>
+          <li>Branch / Rep Office registration</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="icon">📄</div>
+        <h3>Tax IDs (EIN & ITIN)</h3>
+        <p>Your gateway to banking, payment processing, and tax compliance.</p>
+        <ul>
+          <li>EIN application (foreign-applicant process)</li>
+          <li>ITIN via Certifying Acceptance Agent</li>
+          <li>State & local tax registrations</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="icon">📫</div>
+        <h3>Address & Mail</h3>
+        <p>A real Manhattan street address — not a PO Box.</p>
+        <ul>
+          <li>Registered Agent (NY / DE)</li>
+          <li>Virtual business address with suite #</li>
+          <li>Mail scanning & international forwarding</li>
+          <li>Meeting room access in Midtown</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="icon">🏦</div>
+        <h3>Banking & Payments</h3>
+        <p>We get your account open — and your first payment flowing.</p>
+        <ul>
+          <li>Business bank account opening</li>
+          <li>In-person bank accompaniment</li>
+          <li>Stripe / PayPal / Square setup</li>
+          <li>Cross-border payment optimization</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="icon">📊</div>
+        <h3>Tax Filing & Compliance</h3>
+        <p>Never miss a deadline or trigger a penalty.</p>
+        <ul>
+          <li>Federal returns (1065 / 1120)</li>
+          <li>Form 5472 (foreign-owned LLC)</li>
+          <li>NY State + NYC returns</li>
+          <li>FBAR & FATCA compliance</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="icon">💡</div>
+        <h3>Advisory & Consulting</h3>
+        <p>Strategic guidance that pays for itself many times over.</p>
+        <ul>
+          <li>U.S. Market Entry Strategy memo</li>
+          <li>Tax structuring & treaty planning</li>
+          <li>Monthly bookkeeping & fractional CFO</li>
+          <li>Immigration business plan (E-2 / L-1 / EB-5)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <h2>Choose the Package That Fits Your Stage</h2>
+    <p>All tiers include done-for-you execution by our New York team. You can upgrade at any time — we credit what you've already paid.</p>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-name">Starter</div>
+        <h3>Get Your Legal Entity Up and Running</h3>
+        <div class="price">$900 – $1,200</div>
+        <div class="price-note">one-time &nbsp;|&nbsp; then $150–$300 / year</div>
+        <p><strong>Best for:</strong> Solo entrepreneurs, freelancers, e-commerce sellers (Amazon / Shopify) starting a one-person U.S. operation.</p>
+        <ul>
+          <li>LLC Formation (NY or DE)</li>
+          <li>Template Operating Agreement</li>
+          <li>EIN application (foreign process)</li>
+          <li>Registered Agent — Year 1</li>
+          <li>Digital Company Kit delivered</li>
+          <li>Compliance calendar & reminders</li>
+        </ul>
+        <p>Timeline: ~2–4 weeks</p>
+        <a href="#cta" class="btn btn-gold">Get Started</a>
+      </div>
+      <div class="tier featured">
+        <div class="tier-name">Growth</div>
+        <h3>Your Complete Business-in-a-Box</h3>
+        <div class="price">$3,800 – $4,500</div>
+        <div class="price-note">one-time &nbsp;|&nbsp; then $1,800 / year ($175/mo)</div>
+        <p><strong>Best for:</strong> E-commerce brands and small businesses scaling U.S. sales to $100K–$1M+.</p>
+        <ul>
+          <li>Everything in Starter, plus:</li>
+          <li>Custom Operating Agreement</li>
+          <li>NY Publication (end-to-end)</li>
+          <li>ITIN application (CAA — no passport surrender)</li>
+          <li>Virtual Manhattan address + mail scanning</li>
+          <li>Meeting room — 2 hrs / month</li>
+          <li>Bank account opening assistance</li>
+          <li>Stripe / PayPal / Square setup</li>
+          <li>Federal tax return + Form 5472</li>
+          <li>Compliance calendar & proactive reminders</li>
+        </ul>
+        <p>Timeline: ~4–6 weeks (ITIN up to 14 wks)</p>
+        <a href="#cta" class="btn btn-gold">Get Started</a>
+      </div>
+      <div class="tier">
+        <div class="tier-name">Premium</div>
+        <h3>White-Glove Service & Strategic Advisory</h3>
+        <div class="price">$12,000 – $18,000</div>
+        <div class="price-note">one-time &nbsp;|&nbsp; then $6,000–$9,000 / year</div>
+        <p><strong>Best for:</strong> Investors, multi-entity operations, and high-net-worth individuals with complex needs.</p>
+        <ul>
+          <li>Everything in Growth, plus:</li>
+          <li>C-Corp formation + cap table & vesting</li>
+          <li>Branch / Rep Office registration</li>
+          <li>All state & local tax registrations</li>
+          <li>In-person bank accompaniment (2 visits)</li>
+          <li>Cross-border payment optimization</li>
+          <li>Monthly bookkeeping (up to 200 txns)</li>
+          <li>Fractional CFO — quarterly strategy calls</li>
+          <li>U.S. Market Entry Strategy Memo (15–25 pp)</li>
+          <li>Tax Structuring & Treaty Planning Memo</li>
+          <li>Annual Compliance Health Check</li>
+          <li>Dedicated Account Manager (48-hr SLA)</li>
+        </ul>
+        <p>Timeline: ~6–10 weeks + ongoing advisory</p>
+        <a href="#cta" class="btn btn-gold">Get Started</a>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:32px; font-size:.9rem; color:#888;">Payment: 50 % deposit up front, 50 % on delivery (engagements over $5,000). Wire, Wise, or credit card accepted (3 % card surcharge). All fees in USD.</p>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="container">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <h4>Book a Free Call</h4>
+        <p>We learn about your goals, timeline, and budget in a 30-minute consultation — no obligation.</p>
+      </div>
+      <div class="step">
+        <h4>Choose Your Package</h4>
+        <p>Pick Starter, Growth, or Premium. We'll recommend the right fit based on your situation.</p>
+      </div>
+      <div class="step">
+        <h4>Submit Documents</h4>
+        <p>Complete our intake questionnaire (~15 min) and upload your passport. We handle everything from there.</p>
+      </div>
+      <div class="step">
+        <h4>We Execute Locally</h4>
+        <p>Our NYC team files, follows up with agencies, opens accounts, and delivers your complete Company Kit.</p>
+      </div>
+      <div class="step">
+        <h4>You're Live in the U.S.</h4>
+        <p>Entity formed. Bank open. Payments flowing. Compliance on autopilot. Welcome to New York.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <h2>What Our Clients Say</h2>
+    <div class="quotes">
+      <div class="quote-card">
+        "I had been trying to open a U.S. bank account for six months and kept getting rejected. They got my Chase account open in two weeks and set up Stripe the same day."
+        <span class="attribution">E-Commerce Founder <span>— Taipei, Taiwan</span></span>
+      </div>
+      <div class="quote-card">
+        "The Growth package was exactly what I needed. I didn't even know about Form 5472 — they saved me from a $25,000 penalty before I even knew the risk."
+        <span class="attribution">Amazon Seller <span>— Ho Chi Minh City, Vietnam</span></span>
+      </div>
+      <div class="quote-card">
+        "Their tax-structuring memo saved us over $40,000 in the first year by routing our holding structure through a treaty-eligible entity. The Premium tier paid for itself immediately."
+        <span class="attribution">Tech Investor <span>— London, UK</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Do I need to visit New York in person?</summary>
+        <p>No. The entire Starter and Growth process can be completed remotely. For Premium clients who need in-person bank accompaniment or investor meetings, we coordinate around your travel schedule — but it's not mandatory.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Should I form in New York or Delaware?</summary>
+        <p>If you plan to raise venture capital, Delaware C-Corp is standard. For most service businesses and e-commerce operations, a New York LLC is simpler and avoids dual-state filings. We advise on the best fit during your free call.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Will I need to surrender my passport for the ITIN?</summary>
+        <p>No. We use a Certifying Acceptance Agent (CAA) process that authenticates your passport locally, so you never have to mail your original passport to the IRS.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is Form 5472 and do I need to file it?</summary>
+        <p>If you own a single-member LLC as a foreign person, the IRS requires an annual Form 5472 reporting transactions between you and the LLC. The penalty for not filing is $25,000 per form per year. Both our Growth and Premium packages include this filing.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I upgrade from Starter to Growth later?</summary>
+        <p>Yes. You can upgrade at any time and we credit what you've already paid toward the higher tier (credit valid within 12 months of your original purchase).</p>
+      </details>
+      <details class="faq-item">
+        <summary>What languages do you support?</summary>
+        <p>Our team operates in English and Traditional Chinese. For Japanese, Korean, or Spanish, we provide translated materials on a case-by-case basis.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I pay?</summary>
+        <p>We accept wire transfer, Wise, and credit card (3 % surcharge). For engagements over $5,000, we collect a 50 % deposit up front and the balance on delivery. All fees are in USD.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do you handle immigration visas?</summary>
+        <p>We don't practice immigration law, but we prepare USCIS-compliant business plans, financial projections, and job-creation documentation for E-2, L-1, and EB-5 visa applications. We coordinate closely with your immigration attorney.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="container">
+    <h2>Ready to Land in New York?</h2>
+    <p>Book a free 30-minute consultation. We'll map out the right package, timeline, and next steps for your situation.</p>
+    <a href="mailto:hello@nycfinanciallanding.com?subject=Free%20Consultation%20Request" class="btn btn-gold">Book Your Free Call</a>
+    <p style="margin-top:1.5em; font-size:.95rem;">Or email us directly: hello@nycfinanciallanding.com &nbsp;|&nbsp; WhatsApp: +1 (212) 000-0000</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 NYC Financial Landing Services. All rights reserved. &nbsp;|&nbsp; New York, NY &nbsp;|&nbsp; <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Service</a></p>
+    <p style="margin-top:.5em;">NYC Financial Landing Services provides business formation, tax compliance, and advisory services. We are not a law firm and do not provide legal advice. Immigration matters are handled by licensed attorneys in our referral network.</p>
+  </div>
+</footer>
+
+</body>
+</html>
